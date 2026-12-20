@@ -10,7 +10,7 @@
     <link rel="preload" href="{% static 'fonts/manrope-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{% static 'fonts/inter-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link href="{% static 'css/landing-tw.css' %}?v=1.1" rel="stylesheet">
-    <link href="{% static 'css/landing-home.css' %}?v=1.9" rel="stylesheet">
+    <link href="{% static 'css/landing-home.css' %}?v=2.0" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/logo/favicon-32.png' %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/logo/favicon-180.png' %}">
 </head>
@@ -251,6 +251,40 @@
         </div>
     </section>
 
+    <!-- Chacun son espace : vous / votre client -->
+    <section id="espaces" class="lp-section">
+        <div class="lp-wrap">
+            <div class="lp-head lp-head--center">
+                <h2 class="lp-h2">Chacun son espace</h2>
+                <p class="lp-sub">Vous pilotez votre activité. Votre client retrouve tout au même endroit, sans créer de compte.</p>
+            </div>
+            <div class="lp-spaces">
+                <article class="lp-space lp-space--ink">
+                    <span class="lp-eyebrow">Vous</span>
+                    <h3>Tout se suit en direct</h3>
+                    <p>Chaque facture raconte sa vie : envoi, ouverture, relance, paiement. Vous savez où en est chaque euro.</p>
+                    <ol class="lp-log" aria-label="Exemple de suivi d'une facture">
+                        <li><time>09:12</time><span>Facture F-118 envoyée à Atelier Moreau</span></li>
+                        <li><time>10:40</time><span>Facture ouverte par le client</span></li>
+                        <li><time>J+7</time><span>Rappel courtois envoyé automatiquement</span></li>
+                        <li class="is-paid"><time>14:05</time><span>Payée par carte · 1 200 €</span></li>
+                    </ol>
+                </article>
+                <article class="lp-space lp-space--white">
+                    <span class="lp-eyebrow lp-eyebrow--ink">Votre client</span>
+                    <h3>Un portail clair, sans inscription</h3>
+                    <p>Il consulte, signe, valide et paie depuis un seul lien, sur ordinateur comme sur téléphone.</p>
+                    <div class="lp-portal" aria-label="Exemple d'espace client">
+                        <div class="lp-portal-head"><span class="lp-portal-dot"></span><strong>Espace client · Atelier Moreau</strong></div>
+                        <div class="lp-portal-row"><div><strong>Devis D-042</strong><small>Site vitrine · 3 600 €</small></div><span class="lp-portal-btn">Signer</span></div>
+                        <div class="lp-portal-row"><div><strong>Maquettes v2</strong><small>Livrable à valider</small></div><span class="lp-portal-btn">Valider</span></div>
+                        <div class="lp-portal-row"><div><strong>Facture F-118</strong><small>Échéance 15 nov.</small></div><span class="lp-portal-btn lp-portal-btn--lime">Payer 1 200 €</span></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- Pour qui -->
     <section id="pour-qui" class="lp-section">
         <div class="lp-wrap">
@@ -271,6 +305,25 @@
                     <img class="lp-audience-img" src="{% static 'img/landing/aud-studios.webp' %}" alt="" width="800" height="500" loading="lazy" decoding="async">
                     <div class="lp-audience-body"><h3>Créatifs &amp; studios</h3><p>Acomptes, jalons de projet et livrables : une facturation qui suit vos projets.</p></div>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sécurité -->
+    <section id="securite" class="lp-section lp-section--tight">
+        <div class="lp-wrap">
+            <div class="lp-trust">
+                <div class="lp-trust-intro">
+                    <span class="lp-eyebrow lp-eyebrow--ink">Sécurité</span>
+                    <h2 class="lp-h2 lp-h2--left">Vos données, bien gardées</h2>
+                    <p class="lp-sub lp-sub--left">Votre argent et vos clients méritent mieux qu'un tableur partagé.</p>
+                </div>
+                <ul class="lp-trust-list">
+                    <li><i data-lucide="key-round" class="w-4 h-4"></i><div><strong>Double authentification</strong><small>Un code de votre application en plus du mot de passe.</small></div></li>
+                    <li><i data-lucide="credit-card" class="w-4 h-4"></i><div><strong>Paiements par Stripe</strong><small>Les numéros de carte ne passent jamais par Billio.</small></div></li>
+                    <li><i data-lucide="database-backup" class="w-4 h-4"></i><div><strong>Sauvegarde chaque nuit</strong><small>Vos factures et vos clients sont sauvegardés automatiquement.</small></div></li>
+                    <li><i data-lucide="download" class="w-4 h-4"></i><div><strong>Vos données vous appartiennent</strong><small>Téléchargez toutes vos données quand vous voulez.</small></div></li>
+                </ul>
             </div>
         </div>
     </section>
@@ -306,7 +359,7 @@
         <div class="lp-wrap lp-faq">
             <div>
                 <h2 class="lp-h2 lp-h2--left">Vos questions, nos réponses</h2>
-                <a href="{% url 'landing:legal-notice' %}" class="lp-btn lp-btn--outline-dark lp-btn--sm">Nous contacter</a>
+                <a href="{% url 'landing:contact' %}" class="lp-btn lp-btn--outline-dark lp-btn--sm">Nous contacter</a>
             </div>
             <div class="lp-faq-list">
                 <details open>
@@ -333,6 +386,7 @@
                     <summary>Puis-je résilier à tout moment ?</summary>
                     <p>Absolument. Aucun engagement, aucun frais caché, et vous pouvez télécharger toutes vos données avant de partir.</p>
                 </details>
+                <p class="lp-faq-more">Vous ne trouvez pas votre réponse ? <a href="{% url 'landing:contact' %}">Écrivez-nous</a></p>
             </div>
         </div>
     </section>
@@ -351,6 +405,6 @@
 
 {% include "landing/_footer.html" %}
 
-<script src="{% static 'js/landing-home.js' %}?v=1.1" defer></script>
+<script src="{% static 'js/landing-home.js' %}?v=1.2" defer></script>
 </body>
 </html>
