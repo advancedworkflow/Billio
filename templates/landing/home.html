@@ -10,7 +10,7 @@
     <link rel="preload" href="{% static 'fonts/manrope-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{% static 'fonts/inter-latin-var.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link href="{% static 'css/landing-tw.css' %}?v=1.1" rel="stylesheet">
-    <link href="{% static 'css/landing-home.css' %}?v=2.0" rel="stylesheet">
+    <link href="{% static 'css/landing-home.css' %}?v=2.1" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/logo/favicon-32.png' %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/logo/favicon-180.png' %}">
 </head>
@@ -77,12 +77,21 @@
                     <p>Numérotation, mentions légales, TVA : tout est conforme. Votre client paie en ligne en un clic.</p>
                     <a href="{% url 'accounts:register' %}" class="lp-panel-link">Essayer gratuitement</a>
                 </div>
-                <ul class="lp-rows">
-                    <li><div><strong>Atelier Moreau</strong><small>F-118 · envoyée le 28 oct.</small></div><b>1 200 €</b><span class="lp-pill lp-pill--paid">Payée</span></li>
-                    <li><div><strong>Studio Kanga</strong><small>F-117 · échéance 15 nov.</small></div><b>950 €</b><span class="lp-pill lp-pill--wait">En attente</span></li>
-                    <li><div><strong>Maison Ébène</strong><small>F-115 · échue depuis 6 jours</small></div><b>640 €</b><span class="lp-pill lp-pill--late">Relancée</span></li>
-                    <li><div><strong>Collectif Nyota</strong><small>F-119 · brouillon</small></div><b>2 400 €</b><span class="lp-pill">Brouillon</span></li>
-                </ul>
+                <div class="lp-scene lp-scene--invoice" aria-hidden="true">
+                    <div class="lp-paper">
+                        <div class="lp-paper-head"><span class="lp-paper-logo">AM</span><div><strong>Facture F-118</strong><small>Atelier Moreau · 28 oct.</small></div></div>
+                        <ul class="lp-paper-lines">
+                            <li><span>Identité visuelle</span><b>800 €</b></li>
+                            <li><span>Déclinaisons réseaux sociaux</span><b>200 €</b></li>
+                        </ul>
+                        <div class="lp-paper-total"><span>Total HT</span><b>1 000 €</b></div>
+                        <div class="lp-paper-total"><span>TVA 20 %</span><b>200 €</b></div>
+                        <div class="lp-paper-total lp-paper-total--big"><span>Total TTC</span><b>1 200 €</b></div>
+                        <span class="lp-stamp">Payée</span>
+                    </div>
+                    <span class="lp-float lp-float--tl"><i data-lucide="qr-code" class="w-4 h-4"></i>Lien et QR code de paiement</span>
+                    <span class="lp-float lp-float--bl"><i data-lucide="check" class="w-4 h-4"></i>Mentions légales à jour</span>
+                </div>
             </div>
             <div class="lp-panel" role="tabpanel" data-panel="devis" hidden>
                 <div class="lp-panel-text">
@@ -90,12 +99,22 @@
                     <p>Votre client accepte et signe depuis son navigateur. Le devis devient facture en un clic, avec acompte si besoin.</p>
                     <a href="{% url 'accounts:register' %}" class="lp-panel-link">Essayer gratuitement</a>
                 </div>
-                <ul class="lp-rows">
-                    <li><div><strong>Studio Kanga</strong><small>D-042 · signé le 2 nov.</small></div><b>3 600 €</b><span class="lp-pill lp-pill--paid">Signé</span></li>
-                    <li><div><strong>Atelier Moreau</strong><small>D-041 · consulté hier</small></div><b>1 800 €</b><span class="lp-pill lp-pill--wait">Consulté</span></li>
-                    <li><div><strong>Maison Ébène</strong><small>D-040 · envoyé le 30 oct.</small></div><b>950 €</b><span class="lp-pill lp-pill--wait">Envoyé</span></li>
-                    <li><div><strong>Collectif Nyota</strong><small>D-043 · brouillon</small></div><b>2 400 €</b><span class="lp-pill">Brouillon</span></li>
-                </ul>
+                <div class="lp-scene lp-scene--quote" aria-hidden="true">
+                    <div class="lp-paper">
+                        <div class="lp-paper-head"><span class="lp-paper-logo lp-paper-logo--navy">SK</span><div><strong>Devis D-042</strong><small>Studio Kanga · site vitrine</small></div></div>
+                        <ul class="lp-paper-lines">
+                            <li><span>Conception et maquettes</span><b>1 600 €</b></li>
+                            <li><span>Développement</span><b>2 000 €</b></li>
+                        </ul>
+                        <div class="lp-paper-total lp-paper-total--big"><span>Total HT</span><b>3 600 €</b></div>
+                        <div class="lp-sign">
+                            <small>Bon pour accord</small>
+                            <svg viewBox="0 0 220 60" class="lp-sign-ink"><path d="M8 42 C 22 10, 34 12, 30 36 S 52 50, 60 26 S 78 8, 82 34 C 86 52, 104 44, 112 28 S 132 18, 136 36 C 140 50, 160 46, 170 30 S 196 22, 212 30"/></svg>
+                            <span>Signé en ligne le 2 nov.</span>
+                        </div>
+                    </div>
+                    <span class="lp-float lp-float--br lp-float--lime"><i data-lucide="arrow-right" class="w-4 h-4"></i>Facture F-118 créée</span>
+                </div>
             </div>
             <div class="lp-panel" role="tabpanel" data-panel="paiements" hidden>
                 <div class="lp-panel-text">
@@ -103,12 +122,18 @@
                     <p>Lien de paiement et QR code sur chaque facture. Les virements reçus sont rapprochés de vos factures.</p>
                     <a href="{% url 'accounts:register' %}" class="lp-panel-link">Essayer gratuitement</a>
                 </div>
-                <ul class="lp-rows">
-                    <li><div><strong>Carte bancaire</strong><small>F-118 · Atelier Moreau</small></div><b>1 200 €</b><span class="lp-pill lp-pill--paid">Reçu</span></li>
-                    <li><div><strong>Virement</strong><small>F-116 · Studio Kanga</small></div><b>780 €</b><span class="lp-pill lp-pill--paid">Rapproché</span></li>
-                    <li><div><strong>Prélèvement SEPA</strong><small>F-114 · Maison Ébène</small></div><b>450 €</b><span class="lp-pill lp-pill--wait">En cours</span></li>
-                    <li><div><strong>Apple Pay</strong><small>F-113 · Collectif Nyota</small></div><b>320 €</b><span class="lp-pill lp-pill--paid">Reçu</span></li>
-                </ul>
+                <div class="lp-scene lp-scene--pay" aria-hidden="true">
+                    <div class="lp-phone">
+                        <small>Atelier Moreau · F-118</small>
+                        <strong>1 200,00 €</strong>
+                        <span class="lp-phone-btn lp-phone-btn--dark">Apple Pay</span>
+                        <span class="lp-phone-btn"><i data-lucide="credit-card" class="w-4 h-4"></i>Carte bancaire</span>
+                        <span class="lp-phone-btn"><i data-lucide="landmark" class="w-4 h-4"></i>Prélèvement SEPA</span>
+                        <span class="lp-phone-btn"><i data-lucide="qr-code" class="w-4 h-4"></i>Virement · QR code</span>
+                    </div>
+                    <div class="lp-toast lp-toast--1"><span class="lp-toast-dot"></span><div><strong>Paiement reçu · 1 200 €</strong><small>Atelier Moreau · à l'instant</small></div></div>
+                    <div class="lp-toast lp-toast--2"><span class="lp-toast-dot lp-toast-dot--navy"></span><div><strong>Virement rapproché</strong><small>780 € → facture F-116</small></div></div>
+                </div>
             </div>
             <div class="lp-panel" role="tabpanel" data-panel="projets" hidden>
                 <div class="lp-panel-text">
@@ -116,12 +141,20 @@
                     <p>Jalons, tâches, temps passé et livrables. Un jalon atteint se facture sans rien ressaisir.</p>
                     <a href="{% url 'accounts:register' %}" class="lp-panel-link">Essayer gratuitement</a>
                 </div>
-                <ul class="lp-rows">
-                    <li><div><strong>Site vitrine</strong><small>Studio Kanga · jalon 2 sur 4</small></div><b>2 400 €</b><span class="lp-pill lp-pill--wait">À facturer</span></li>
-                    <li><div><strong>Identité visuelle</strong><small>Atelier Moreau · livrée</small></div><b>1 800 €</b><span class="lp-pill lp-pill--paid">Livré</span></li>
-                    <li><div><strong>Shooting produits</strong><small>Maison Ébène · 12 h suivies</small></div><b>960 €</b><span class="lp-pill">En cours</span></li>
-                    <li><div><strong>Clip de lancement</strong><small>Collectif Nyota · démarre le 18 nov.</small></div><b>3 200 €</b><span class="lp-pill">Planifié</span></li>
-                </ul>
+                <div class="lp-scene lp-scene--project" aria-hidden="true">
+                    <div class="lp-board">
+                        <div class="lp-board-head"><strong>Site vitrine · Studio Kanga</strong><small>4 jalons · 3 600 €</small></div>
+                        <ol class="lp-miles">
+                            <li class="is-done"><span></span><strong>Cadrage</strong><small>600 € · facturé</small></li>
+                            <li class="is-done"><span></span><strong>Maquettes</strong><small>1 000 € · facturé</small></li>
+                            <li class="is-now"><span></span><strong>Développement</strong><small>1 400 € · en cours</small></li>
+                            <li><span></span><strong>Mise en ligne</strong><small>600 €</small></li>
+                        </ol>
+                        <div class="lp-progress"><span></span></div>
+                        <div class="lp-board-foot"><span><i data-lucide="clock" class="w-4 h-4"></i>12 h suivies cette semaine</span><span><i data-lucide="check" class="w-4 h-4"></i>Maquettes validées par le client</span></div>
+                    </div>
+                    <span class="lp-float lp-float--tr lp-float--lime">Jalon atteint · 1 000 € facturés</span>
+                </div>
             </div>
             <div class="lp-panel" role="tabpanel" data-panel="clients" hidden>
                 <div class="lp-panel-text">
@@ -129,12 +162,22 @@
                     <p>Factures, devis, paiements et échanges au même endroit. Chaque client retrouve ses documents dans son portail.</p>
                     <a href="{% url 'accounts:register' %}" class="lp-panel-link">Essayer gratuitement</a>
                 </div>
-                <ul class="lp-rows">
-                    <li><div><strong>Atelier Moreau</strong><small>6 factures · client depuis 2024</small></div><b>7 400 €</b><span class="lp-pill lp-pill--paid">À jour</span></li>
-                    <li><div><strong>Studio Kanga</strong><small>4 factures · 1 en attente</small></div><b>950 €</b><span class="lp-pill lp-pill--wait">En attente</span></li>
-                    <li><div><strong>Maison Ébène</strong><small>3 factures · 1 en retard</small></div><b>640 €</b><span class="lp-pill lp-pill--late">En retard</span></li>
-                    <li><div><strong>Collectif Nyota</strong><small>1 devis en cours</small></div><b>2 400 €</b><span class="lp-pill">Nouveau</span></li>
-                </ul>
+                <div class="lp-scene lp-scene--client" aria-hidden="true">
+                    <div class="lp-client">
+                        <div class="lp-client-head"><span class="lp-avatar">AM</span><div><strong>Atelier Moreau</strong><small>Client depuis 2024 · Lyon</small></div></div>
+                        <div class="lp-client-stats">
+                            <div><small>Facturé</small><b>7 400 €</b></div>
+                            <div><small>Payé</small><b>6 760 €</b></div>
+                            <div><small>En attente</small><b>640 €</b></div>
+                        </div>
+                        <div class="lp-bars"><span style="--h:38%"></span><span style="--h:62%"></span><span style="--h:45%"></span><span style="--h:80%"></span><span style="--h:55%"></span><span style="--h:92%"></span></div>
+                        <ul class="lp-client-feed">
+                            <li><span class="lp-feed-dot lp-feed-dot--lime"></span>Facture F-118 payée</li>
+                            <li><span class="lp-feed-dot"></span>Devis D-041 consulté</li>
+                            <li><span class="lp-feed-dot"></span>Portail client ouvert hier</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
